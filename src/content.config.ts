@@ -16,6 +16,12 @@ const writing = defineCollection({
     syndication: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
     /** Optional slide-deck version; when set, article lists link here instead. */
     deck: z.string().optional(),
+    /** Page count of the deck, shown on the thumbnail like a video length. */
+    deckPages: z.number().optional(),
+    /** Thumbnail image; without one the list draws a text cover. */
+    cover: z.string().optional(),
+    /** original = my own writing; curated = a guide to someone else's article; video = monthly video. */
+    kind: z.enum(['original', 'curated', 'video']).default('original'),
     draft: z.boolean().default(false),
   }),
 });
