@@ -26,6 +26,40 @@ const site = Astro.site ?? new URL('https://gengrp.github.io');
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#ffffff" />
+    <!-- 按本地时间切换：8:00–18:00 白天，其余黑夜；手动切换只管到下一个切换点。和 AI 日报共用 theme-override。 -->
+    <script is:inline>
+      (() => {
+        const DAY_START = 8, DAY_END = 18;
+        const auto = () => { const h = new Date().getHours(); return h >= DAY_START && h < DAY_END ? 'light' : 'dark'; };
+        const next = () => {
+          const d = new Date(), n = new Date(d); n.setMinutes(0, 0, 0);
+          const h = d.getHours();
+          if (h < DAY_START) n.setHours(DAY_START);
+          else if (h < DAY_END) n.setHours(DAY_END);
+          else { n.setDate(n.getDate() + 1); n.setHours(DAY_START); }
+          return n.getTime();
+        };
+        const resolve = () => {
+          try {
+            const o = JSON.parse(localStorage.getItem('theme-override') || 'null');
+            if (o && (o.theme === 'light' || o.theme === 'dark') && Date.now() < o.until) return o.theme;
+          } catch {}
+          localStorage.removeItem('theme-override');
+          return auto();
+        };
+        const apply = (t) => {
+          document.documentElement.dataset.theme = t;
+          document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t === 'dark' ? '#161617' : '#ffffff');
+        };
+        apply(resolve());
+        window.__toggleTheme = () => {
+          const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+          localStorage.setItem('theme-override', JSON.stringify({ theme: t, until: next() }));
+          apply(t);
+        };
+        setInterval(() => { const t = resolve(); if (t !== document.documentElement.dataset.theme) apply(t); }, 60000);
+      })();
+    </script>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta property="og:title" content={fullTitle} />

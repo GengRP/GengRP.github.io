@@ -44,7 +44,7 @@ const playlistSrc = `${site.shelf.playlist}?l=${musicLang}`;
               <ul class="grid grid-cols-3 gap-x-4 gap-y-8 sm:grid-cols-6 sm:gap-x-6">
                 {g.items.map((b) => (
                   <li class="min-w-0">
-                    <div class="aspect-[2/3] overflow-hidden rounded-xl bg-white shadow-[var(--shadow-card)]">
+                    <div class="aspect-[2/3] overflow-hidden rounded-xl bg-card shadow-[var(--shadow-card)]">
                       {b.cover ? (
                         <img src={b.cover} alt={b.title} loading="lazy" class="h-full w-full object-cover" />
                       ) : (
@@ -108,7 +108,7 @@ const playlistSrc = `${site.shelf.playlist}?l=${musicLang}`;
         loading="lazy"
         allow="autoplay *; encrypted-media *; clipboard-write"
         sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"
-        class="h-[450px] w-full overflow-hidden rounded-[1.375rem] bg-white shadow-[var(--shadow-card)]"
+        class="h-[450px] w-full overflow-hidden rounded-[1.375rem] bg-card shadow-[var(--shadow-card)]"
       ></iframe>
     </div>
   </section>

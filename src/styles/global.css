@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* dark: 变体跟着 <html data-theme="dark">（时间自动切换 + 手动按钮），不跟系统设置。 */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
 /* Apple HIG-inspired tokens: neutral greys, one blue, system type. */
 @theme {
   --color-ink: #1d1d1f;
@@ -424,3 +427,37 @@
     border-top: 1px solid var(--color-rule);
   }
 }
+
+/* 黑夜模式：和 AI 日报的深色同一套（苹果深色系）。 */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-ink: #f5f5f7;
+  --color-paper: #161617;
+  --color-shade: #1d1d1f;
+  --color-card: #242426;
+  --color-muted: #a1a1a6;
+  --color-faint: #a1a1a6;
+  --color-rule: #3a3a3c;
+  --color-accent: #2997ff;
+  --color-accent-soft: rgb(41 151 255 / 0.14);
+  --shadow-card: 0 0 0 1px rgb(255 255 255 / 0.06), 0 6px 20px rgb(0 0 0 / 0.4);
+  --shadow-lift: 0 0 0 1px rgb(255 255 255 / 0.1), 0 16px 40px rgb(0 0 0 / 0.55);
+}
+[data-theme="dark"] .glass { background-color: rgb(22 22 23 / 0.96); }
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  [data-theme="dark"] .glass { background-color: rgb(22 22 23 / 0.72); }
+}
+[data-theme="dark"] .gradient-text { background: linear-gradient(90deg, #2997ff 0%, #a07cf0 55%, #f06ba8 100%); -webkit-background-clip: text; background-clip: text; }
+[data-theme="dark"] .blob { opacity: 0.22; }
+[data-theme="dark"] .liquid-glass {
+  background: rgb(36 36 38 / 0.78);
+  border-color: rgb(255 255 255 / 0.1);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 24px 60px rgb(0 0 0 / 0.5);
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  [data-theme="dark"] .liquid-glass { background: linear-gradient(160deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.03)); }
+}
+[data-theme="dark"] .liquid-glass:hover { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 30px 80px rgb(0 0 0 / 0.6); }
+[data-theme="dark"] .prose strong { background: linear-gradient(transparent 62%, rgb(255 214 10 / 0.3) 62%); }
+[data-theme="dark"] .prose mark { background: rgb(255 214 10 / 0.25); }
+[data-theme="dark"] .vg-tag { background: rgb(48 209 88 / 0.18); color: #7ee2a0; }

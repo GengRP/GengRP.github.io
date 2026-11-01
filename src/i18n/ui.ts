@@ -49,6 +49,7 @@ export const ui = {
     skip: '跳到正文',
     menu: '主导航',
     langs: '语言',
+    theme: '切换白天/黑夜模式',
     footer: '做我想做的事，成为我要成为的人。',
   },
   ja: {
@@ -75,6 +76,7 @@ export const ui = {
     skip: '本文へ移動',
     menu: 'メインナビゲーション',
     langs: '言語',
+    theme: 'ライト／ダークモードを切り替える',
     footer: 'やりたいことをやり、なりたい自分になる。',
   },
   en: {
@@ -101,6 +103,7 @@ export const ui = {
     skip: 'Skip to content',
     menu: 'Primary',
     langs: 'Language',
+    theme: 'Toggle light/dark mode',
     footer: 'Do what I want to do. Become who I mean to be.',
   },
 } as const;
