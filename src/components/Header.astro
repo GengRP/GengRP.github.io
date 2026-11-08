@@ -23,7 +23,7 @@ const items = [
 const isActive = (href: string) => current.startsWith(href);
 ---
 
-<header class="glass sticky top-0 z-30 border-b border-black/10 dark:border-white/10">
+<header class="glass sticky top-0 z-30 border-b border-black/10">
   <div class="wrap flex h-12 items-center justify-between gap-x-6">
     <a
       href={path(lang)}
@@ -53,7 +53,7 @@ const isActive = (href: string) => current.startsWith(href);
       </ul>
 
       <!-- Segmented control for language. -->
-      <ul class="flex items-center rounded-full bg-black/[0.06] p-0.5 dark:bg-white/10 text-xs font-medium" aria-label={t.langs}>
+      <ul class="flex items-center rounded-full bg-black/[0.06] p-0.5 text-xs font-medium" aria-label={t.langs}>
         {
           LANGS.map((l) => (
             <li>
@@ -64,7 +64,7 @@ const isActive = (href: string) => current.startsWith(href);
                 aria-current={l === lang ? 'true' : undefined}
                 class:list={[
                   'tap flex min-w-8 justify-center rounded-full px-2 py-1 transition-colors duration-200',
-                  l === lang ? 'bg-white text-ink shadow-[0_1px_3px_rgb(0_0_0/0.15)] dark:bg-white/20' : 'text-ink/60 hover:text-ink',
+                  l === lang ? 'bg-white text-ink shadow-[0_1px_3px_rgb(0_0_0/0.15)]' : 'text-ink/60 hover:text-ink',
                 ]}
               >
                 {LANG_LABEL[l]}
@@ -73,23 +73,11 @@ const isActive = (href: string) => current.startsWith(href);
           ))
         }
       </ul>
-
-      <button
-        type="button"
-        onclick="window.__toggleTheme()"
-        aria-label={t.theme}
-        title={t.theme}
-        class="tap -mx-1 flex size-8 cursor-pointer items-center justify-center rounded-full text-ink/70 transition-colors duration-200 hover:bg-black/[0.06] hover:text-ink dark:hover:bg-white/10"
-      >
-        <!-- 白天显示月亮（点了变黑），黑夜显示太阳 -->
-        <svg class="size-[1.0625rem] dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-        <svg class="hidden size-[1.0625rem] dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-      </button>
     </div>
   </div>
 
   <!-- On small screens the nav gets its own row instead of hiding behind a menu button. -->
-  <nav aria-label={t.menu} class="border-t border-black/5 sm:hidden dark:border-white/10">
+  <nav aria-label={t.menu} class="border-t border-black/5 sm:hidden">
     <ul class="wrap flex gap-5 overflow-x-auto text-[0.875rem] whitespace-nowrap [scrollbar-width:none]">
       {
         items.map((item) => (
