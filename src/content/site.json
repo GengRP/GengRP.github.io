@@ -240,6 +240,21 @@
             "ja": "英語・無料",
             "en": "English · free"
           }
+        },
+        {
+          "name": "Recent Design",
+          "href": "https://recent.design/",
+          "icon": "/covers/tools/recent.design.png",
+          "desc": {
+            "zh": "每天更新的设计灵感合集：网页、界面、动效、品牌、插画，还有产品发布视频、App 图标和截图，看看好作品长什么样。",
+            "ja": "毎日更新されるデザインのインスピレーション集。Web、UI、モーション、ブランディング、イラストに加え、ローンチ動画やアプリアイコン・スクリーンショットも見られる。",
+            "en": "A daily feed of design inspiration: websites, interfaces, motion, branding and illustration, plus launch videos, app icons and screenshots."
+          },
+          "note": {
+            "zh": "英文",
+            "ja": "英語",
+            "en": "English"
+          }
         }
       ]
     }
