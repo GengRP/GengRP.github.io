@@ -255,6 +255,21 @@
             "ja": "英語",
             "en": "English"
           }
+        },
+        {
+          "name": "Bencho",
+          "href": "https://bencho.dev/",
+          "icon": "/covers/tools/bencho.dev.png",
+          "desc": {
+            "zh": "能直接点、拖、调参数的网页交互组件库，每个都配一段详细描述。不知道怎么跟 AI 描述动效时，先来这里找效果、抄说法。",
+            "ja": "クリック・ドラッグ・パラメータ調整がその場で試せる Web インタラクションのコンポーネント集。各パーツに詳しい説明文があり、AI にモーションを伝える言葉選びの参考になる。",
+            "en": "A library of live web interaction components you can click, drag and tune, each with a detailed description. Find the effect you want and borrow its wording to brief your AI."
+          },
+          "note": {
+            "zh": "英文 · 部分免费",
+            "ja": "英語・一部無料",
+            "en": "English · partly free"
+          }
         }
       ]
     }
