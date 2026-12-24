@@ -1,20 +1,23 @@
 ---
+import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import SectionHead from '../../components/SectionHead.astro';
-import PostList from '../../components/PostList.astro';
-import ProjectCard from '../../components/ProjectCard.astro';
-import { ui, path, localePaths, DAILY_LATEST, type Lang } from '../../i18n/ui';
+import Tile from '../../components/Tile.astro';
+import { ui, path, localePaths, formatDate, DAILY_LATEST, type Lang } from '../../i18n/ui';
 import { getPosts, getShortPosts } from '../../i18n/posts';
-import PostFeed from '../../components/PostFeed.astro';
 import site from '../../content/site.json';
+import books from '../../content/books.json';
 
 export const getStaticPaths = localePaths;
 
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
-const posts = (await getPosts(lang)).slice(0, 3);
-const shortPosts = (await getShortPosts(lang)).slice(0, 2);
 const { profile } = site;
+const [first, second] = await getPosts(lang);
+const [short] = await getShortPosts(lang);
+const ShortContent = short ? (await render(short)).Content : null;
+const tools = site.toolbox.flatMap((g) => g.items).slice(0, 9);
+const reading = books.reading.slice(0, 3);
+const writingHref = (p: typeof first) => p.data.deck ?? path(lang, `writing/${p.slug}`);
 ---
 
 <Base lang={lang} description={profile.tagline[lang]}>
@@ -26,79 +29,141 @@ const { profile } = site;
     </heat-word>
     <p class="mt-3 text-balance text-center text-xl leading-relaxed text-muted sm:mt-5 sm:text-2xl">{profile.tagline[lang]}</p>
   </section>
-  {
-    posts.length > 0 && (
-      <section class="band pt-8 sm:pt-12">
-        <div class="wrap-narrow">
-          <SectionHead title={t.home.latest} href={path(lang, 'writing')} linkLabel={t.home.allWriting} />
-          <PostList lang={lang} posts={posts} />
-        </div>
-      </section>
-    )
-  }
 
-  <section class="band band-shade">
-    <div class="wrap-narrow">
-      <SectionHead title={t.home.latestPosts} href={path(lang, 'posts')} linkLabel={t.home.allPosts} />
-      <PostFeed lang={lang} posts={shortPosts} />
+  <!--
+    The wall: modules side by side in three columns (after bencho.dev).
+    Below lg the columns dissolve (display: contents) and `order` sets the phone reading order.
+  -->
+  <div class="wall mx-auto flex w-full max-w-[90rem] flex-col gap-3 px-3 pt-6 pb-16 sm:px-5 lg:grid lg:grid-cols-3 lg:items-start">
+    <div class="contents lg:flex lg:flex-col lg:gap-3">
+      {
+        first && (
+          <Tile label={t.home.latest} href={path(lang, 'writing')} class="order-1 min-h-[24rem]">
+            <a href={writingHref(first)} class="tile-card block w-full max-w-sm p-6">
+              <time datetime={first.data.date.toISOString()} class="text-[0.8125rem] text-muted">{formatDate(first.data.date, lang)}</time>
+              <h2 class="mt-2 font-display text-[1.375rem] leading-snug font-bold tracking-tight text-ink">{first.data.title}</h2>
+              <p class="mt-2 line-clamp-4 text-[0.9375rem] leading-relaxed text-muted">{first.data.summary}</p>
+            </a>
+          </Tile>
+        )
+      }
+
+      <Tile label={t.home.projects} href={path(lang, 'projects')} class="order-5 min-h-[20rem]">
+        <ul class="grid w-full max-w-sm gap-2.5">
+          {
+            site.projects.map((p) => (
+              <li>
+                <a href={p.repo} class="tile-card flex items-center justify-between gap-4 px-5 py-4" rel="noopener" target="_blank">
+                  <span class="min-w-0">
+                    <span class="block font-semibold text-ink">{p.title[lang]}</span>
+                    <span class="block truncate text-[0.8125rem] text-muted">{p.status[lang]}</span>
+                  </span>
+                  <span class="shrink-0 text-muted" aria-hidden="true">↗</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </Tile>
+
+      <Tile label={t.about.title} href={path(lang, 'about')} class="order-8 min-h-[18rem]">
+        <p class="max-w-sm text-balance text-center text-[1.0625rem] leading-relaxed text-ink/80">{profile.intro[lang]}</p>
+      </Tile>
     </div>
-  </section>
 
-  <!-- AI daily: a liquid-glass tile over a field of ink dots; the pointer drags a wake of characters through it (Bencho "ASCII wake", MIT). -->
-  <section class="band">
-    <div class="wrap">
-      <div class="daily-stage relative isolate overflow-hidden rounded-[2rem] px-4 py-10 sm:py-14">
+    <div class="contents lg:flex lg:flex-col lg:gap-3">
+      <!-- AI daily over a field of ink dots; the pointer drags a wake of characters through it (Bencho "ASCII wake", MIT). -->
+      <Tile label={t.home.daily} href={DAILY_LATEST[lang]} class="daily-stage order-2 min-h-[26rem]">
         <ascii-wake data-host=".daily-stage" class="absolute inset-0 -z-10" aria-hidden="true">
           <canvas class="ascii-canvas block h-full w-full"></canvas>
         </ascii-wake>
-        <a href={DAILY_LATEST[lang]} class="liquid-glass group mx-auto block max-w-xl cursor-pointer rounded-[1.75rem] px-8 py-10 text-center sm:px-12 sm:py-12">
-          <h2 class="display text-3xl text-ink sm:text-4xl">{t.home.daily}</h2>
-          <p class="mx-auto mt-3 max-w-md text-balance text-base leading-relaxed text-ink/70 sm:text-lg">{t.home.dailyLead}</p>
-          <p class="mt-6 inline-flex min-h-11 items-center rounded-full bg-ink px-6 text-[0.9375rem] font-medium text-white transition-colors duration-200 group-hover:bg-accent">
+        <a href={DAILY_LATEST[lang]} class="liquid-glass group block max-w-sm cursor-pointer rounded-[1.5rem] px-7 py-8 text-center">
+          <h2 class="display text-3xl text-ink">{t.home.daily}</h2>
+          <p class="mt-2 text-balance text-[0.9375rem] leading-relaxed text-ink/70">{t.home.dailyLead}</p>
+          <p class="mt-5 inline-flex min-h-11 items-center rounded-full bg-ink px-5 text-[0.9375rem] font-medium text-white transition-colors duration-200 group-hover:bg-accent">
             {t.home.dailyCta} <span class="ml-1" aria-hidden="true">›</span>
           </p>
         </a>
-      </div>
-    </div>
-  </section>
+      </Tile>
 
-  <section class="band band-shade">
-    <div class="wrap">
-      <SectionHead title={t.home.projects} href={path(lang, 'projects')} linkLabel={t.home.allProjects} />
-      <div class="grid gap-5 sm:grid-cols-2">
-        {site.projects.map((p) => <ProjectCard lang={lang} project={p} />)}
-      </div>
-    </div>
-  </section>
+      <Tile label={t.toolbox.title} href={path(lang, 'toolbox')} class="order-6 min-h-[20rem]">
+        <ul class:list={['grid gap-3', tools.length <= 4 ? 'grid-cols-2' : 'grid-cols-3']}>
+          {
+            tools.map((tool) => (
+              <li>
+                <a href={tool.href} class="tile-card flex size-[4.5rem] items-center justify-center" rel="noopener" target="_blank" title={tool.name}>
+                  <img src={tool.icon} alt={tool.name} width="36" height="36" loading="lazy" class="size-9 rounded-lg object-contain" />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </Tile>
 
-  <section class="band">
-    <div class="wrap-narrow">
-      <SectionHead title={t.home.elsewhere} />
-      <ul class="card divide-y divide-rule/60 px-6 sm:px-8">
-        {
-          site.elsewhere.map((e) => (
-            <li class="flex items-center justify-between gap-4 py-4">
-              <span class="flex flex-wrap items-baseline gap-x-3">
+      <Tile label={t.home.elsewhere} class="order-9 min-h-[16rem]">
+        <ul class="grid w-full max-w-sm grid-cols-2 gap-2.5">
+          {
+            site.elsewhere.map((e) => (
+              <li>
                 {e.href ? (
-                  <a href={e.href} class="tap font-semibold text-ink transition-colors duration-200 hover:text-accent" rel="me">
-                    {e.label}
+                  <a href={e.href} class="tile-card flex h-full flex-col px-4 py-3" rel="me noopener" target="_blank">
+                    <span class="font-semibold text-ink">{e.label}</span>
+                    <span class="text-xs text-muted">{e.note[lang]}</span>
                   </a>
                 ) : (
-                  <span class="font-semibold text-muted">{e.label}</span>
+                  <span class="flex h-full flex-col rounded-[1.25rem] px-4 py-3 ring-1 ring-rule/70">
+                    <span class="truncate font-semibold text-muted">{e.label}</span>
+                    <span class="text-xs text-muted">{t.soon}</span>
+                  </span>
                 )}
-                <span class="text-sm text-muted">{e.note[lang]}</span>
-              </span>
-              {e.href ? (
-                <span class="text-accent" aria-hidden="true">›</span>
-              ) : (
-                <span class="shrink-0 rounded-full bg-shade px-2.5 py-0.5 text-xs text-muted">{t.soon}</span>
-              )}
-            </li>
-          ))
-        }
-      </ul>
+              </li>
+            ))
+          }
+        </ul>
+      </Tile>
     </div>
-  </section>
+
+    <div class="contents lg:flex lg:flex-col lg:gap-3">
+      {
+        short && ShortContent && (
+          <Tile label={t.home.latestPosts} href={path(lang, 'posts')} class="order-3 min-h-[22rem]">
+            <article class="tile-card w-full max-w-sm p-6">
+              <p class="flex items-center gap-2 text-[0.8125rem] text-muted">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg>
+                <time datetime={short.data.date.toISOString()}>{formatDate(short.data.date, lang)}</time>
+              </p>
+              <div class="post-body mt-3 line-clamp-6 text-[0.9375rem]"><ShortContent /></div>
+              <a href={short.data.x} class="mt-4 inline-block text-sm text-accent hover:underline underline-offset-4" rel="noopener" target="_blank">
+                {t.posts.view} <span aria-hidden="true">↗</span>
+              </a>
+            </article>
+          </Tile>
+        )
+      }
+
+      <Tile label={t.shelf.reading} href={path(lang, 'shelf')} class="order-4 min-h-[22rem]">
+        <a href={path(lang, 'shelf')} class="book-fan relative block h-56 w-64" aria-label={t.shelf.title}>
+          {
+            reading.map((b, i) => (
+              <img src={b.cover} alt={b.title} loading="lazy" class="book absolute top-1/2 left-1/2 h-48 w-32 rounded-md object-cover shadow-lift" style={`--i:${i - (reading.length - 1) / 2}`} />
+            ))
+          }
+        </a>
+      </Tile>
+
+      {
+        second && (
+          <Tile label={second.data.deck ? t.writing.deck : t.home.latest} href={path(lang, 'writing')} class="order-7 min-h-[20rem]">
+            <a href={writingHref(second)} class="tile-card block w-full max-w-sm p-6">
+              <time datetime={second.data.date.toISOString()} class="text-[0.8125rem] text-muted">{formatDate(second.data.date, lang)}</time>
+              <h2 class="mt-2 font-display text-[1.375rem] leading-snug font-bold tracking-tight text-ink">{second.data.title}</h2>
+              <p class="mt-2 line-clamp-3 text-[0.9375rem] leading-relaxed text-muted">{second.data.summary}</p>
+            </a>
+          </Tile>
+        )
+      }
+    </div>
+  </div>
 </Base>
 
 <script>

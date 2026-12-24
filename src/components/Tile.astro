@@ -1,0 +1,41 @@
+---
+/**
+ * One module on the home wall: a soft grey tile, its content centred, a label
+ * pill in the bottom-left corner and an arrow to the section in the bottom-right.
+ * Layout after the bencho.dev wall.
+ */
+interface Props {
+  label: string;
+  href?: string;
+  /** opens in a new tab (external link) */
+  external?: boolean;
+  /** extra classes: height, order */
+  class?: string;
+}
+const { label, href, external = false, class: cls = '' } = Astro.props;
+const ext = external ? { target: '_blank', rel: 'noopener' } : {};
+---
+
+<section class:list={['tile group/tile relative isolate flex flex-col overflow-hidden rounded-[1.75rem] bg-shade', cls]} aria-label={label}>
+  <div class="relative flex flex-1 items-center justify-center px-5 pt-12 pb-20 sm:px-8">
+    <slot />
+  </div>
+  <div class="pointer-events-none absolute inset-x-4 bottom-4 flex items-center justify-between">
+    {
+      href ? (
+        <a href={href} {...ext} class="tile-pill pointer-events-auto">{label}</a>
+      ) : (
+        <span class="tile-pill">{label}</span>
+      )
+    }
+    {
+      href && (
+        <a href={href} {...ext} class="tile-go pointer-events-auto" aria-label={label}>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7M9 7h8v8" />
+          </svg>
+        </a>
+      )
+    }
+  </div>
+</section>
