@@ -18,9 +18,17 @@ const { profile } = site;
 ---
 
 <Base lang={lang} description={profile.tagline[lang]}>
+  <!-- Hero: the name in ink; under the pointer it turns into a heat map (Bencho "Heat word", MIT). -->
+  <section class="wrap pt-8 pb-2 sm:pt-12 sm:pb-6">
+    <h1 class="sr-only">{profile.name} AI</h1>
+    <heat-word data-word={profile.name} class="block h-[22vw] max-h-[13rem] min-h-[5.5rem] w-full cursor-crosshair touch-manipulation select-none" aria-hidden="true">
+      <canvas class="block h-full w-full"></canvas>
+    </heat-word>
+    <p class="mt-3 text-balance text-center text-xl leading-relaxed text-muted sm:mt-5 sm:text-2xl">{profile.tagline[lang]}</p>
+  </section>
   {
     posts.length > 0 && (
-      <section class="band pt-12 sm:pt-16">
+      <section class="band pt-8 sm:pt-12">
         <div class="wrap-narrow">
           <SectionHead title={t.home.latest} href={path(lang, 'writing')} linkLabel={t.home.allWriting} />
           <PostList lang={lang} posts={posts} />
@@ -36,12 +44,13 @@ const { profile } = site;
     </div>
   </section>
 
-  <!-- AI daily: a liquid-glass tile over soft color, opens the newest edition. -->
+  <!-- AI daily: a liquid-glass tile over a field of ink dots; the pointer drags a wake of characters through it (Bencho "ASCII wake", MIT). -->
   <section class="band">
     <div class="wrap">
       <div class="daily-stage relative isolate overflow-hidden rounded-[2rem] px-4 py-10 sm:py-14">
-        <span class="blob blob-a" aria-hidden="true"></span>
-        <span class="blob blob-b" aria-hidden="true"></span>
+        <ascii-wake data-host=".daily-stage" class="absolute inset-0 -z-10" aria-hidden="true">
+          <canvas class="ascii-canvas block h-full w-full"></canvas>
+        </ascii-wake>
         <a href={DAILY_LATEST[lang]} class="liquid-glass group mx-auto block max-w-xl cursor-pointer rounded-[1.75rem] px-8 py-10 text-center sm:px-12 sm:py-12">
           <h2 class="display text-3xl text-ink sm:text-4xl">{t.home.daily}</h2>
           <p class="mx-auto mt-3 max-w-md text-balance text-base leading-relaxed text-ink/70 sm:text-lg">{t.home.dailyLead}</p>
@@ -91,3 +100,8 @@ const { profile } = site;
     </div>
   </section>
 </Base>
+
+<script>
+  import '../../scripts/heat-word';
+  import '../../scripts/ascii-wake';
+</script>

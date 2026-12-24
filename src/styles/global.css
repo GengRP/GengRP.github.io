@@ -143,6 +143,7 @@
 
   /* Liquid glass (home AI-daily tile): translucent pane over drifting color. */
   .daily-stage { background-color: var(--color-shade); }
+  .ascii-canvas { color: rgb(29 29 31 / 0.7); }
   .blob { position: absolute; z-index: -1; border-radius: 9999px; filter: blur(56px); opacity: 0.45; }
   .blob-a { width: 16rem; height: 16rem; left: 18%; top: -4rem; background: #8db8f5; animation: drift 20s ease-in-out infinite alternate; }
   .blob-b { width: 14rem; height: 14rem; right: 18%; bottom: -5rem; background: #a9c6f2; animation: drift 24s ease-in-out infinite alternate-reverse; }
