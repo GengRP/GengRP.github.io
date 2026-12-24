@@ -145,6 +145,7 @@
   .daily-stage { background-color: var(--color-shade); }
   .ascii-canvas { color: rgb(29 29 31 / 0.7); }
 
+  .is-wide > header .wrap, .is-wide > footer .wrap { max-width: 90rem; padding-inline: 1.25rem; }
   /* Home wall (after bencho.dev): grey tiles, white cards inside, a label pill and an arrow. */
   .tile { transition: background-color 250ms ease; }
   .tile:hover { background-color: #efeff2; }
