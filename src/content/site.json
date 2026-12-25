@@ -83,9 +83,9 @@
         "en": "AI Daily"
       },
       "summary": {
-        "zh": "每天五条 AI 新闻，每条一两句话讲清楚，附一个可以写的角度。中文、日语、英语三语。",
-        "ja": "毎日 AI ニュースを5本、それぞれ一言二言で。日本語・中国語・英語の3言語。",
-        "en": "Five AI news items a day, a sentence or two each, in Chinese, Japanese and English."
+        "zh": "每天五六条 AI 新闻，每条一两句话讲清楚，附一个可以写的角度。中文、日语、英语三语。",
+        "ja": "毎日 AI ニュースを5〜6本、それぞれ一言二言で。日本語・中国語・英語の3言語。",
+        "en": "Five or six AI news items a day, a sentence or two each, in Chinese, Japanese and English."
       },
       "status": {
         "zh": "每日更新",
@@ -114,6 +114,46 @@
       },
       "site": "",
       "repo": "https://github.com/GengRP/ai-starter-guide"
+    },
+    {
+      "name": "Yiyu",
+      "title": {
+        "zh": "衣隅 · 衣柜 App",
+        "ja": "衣隅（Yiyu）· クローゼットアプリ",
+        "en": "Yiyu, a wardrobe app"
+      },
+      "summary": {
+        "zh": "管理衣柜的 iPhone App：给衣服拍照建档，拼搭配，记下每天穿了什么。正在做的新功能：导入小红书、Instagram 上的穿搭，对照自己的衣柜，看哪些已经有、哪些要买。",
+        "ja": "手持ちの服を管理する iPhone アプリ。服を撮って登録し、コーデを組み、毎日の着用を記録する。開発中の新機能は、小紅書や Instagram のコーデを取り込み、手持ちの服と見比べて、もうある服と買い足す服を分けること。",
+        "en": "An iPhone app for managing your wardrobe: photograph clothes, put outfits together, log what you wear. In the works: import outfits from Xiaohongshu or Instagram and see which pieces you already own and which you would need to buy."
+      },
+      "status": {
+        "zh": "开发中",
+        "ja": "開発中",
+        "en": "In development"
+      },
+      "site": "",
+      "repo": ""
+    },
+    {
+      "name": "PostCrop",
+      "title": {
+        "zh": "PostCrop · 截图精裁",
+        "ja": "PostCrop · スクショ自動切り抜き",
+        "en": "PostCrop, a screenshot cropper"
+      },
+      "summary": {
+        "zh": "把社交平台的手机截图裁成只剩图片的 iPhone App：自动找到图片边界，去掉状态栏、头像和按钮，尽量不留黑边白边。全部在手机本地处理。",
+        "ja": "SNS のスクリーンショットから画像だけを切り抜く iPhone アプリ。画像の境界を自動で見つけ、ステータスバーやアイコン、ボタンを取り除き、黒や白の余白もできるだけ残さない。処理はすべて端末内で行う。",
+        "en": "An iPhone app that crops a social media screenshot down to just the picture. It finds the image edges, removes the status bar, avatars and buttons, and tries to leave no black or white border. Everything runs on the phone."
+      },
+      "status": {
+        "zh": "开发中",
+        "ja": "開発中",
+        "en": "In development"
+      },
+      "site": "",
+      "repo": ""
     }
   ],
   "about": {

@@ -53,12 +53,12 @@ const writingHref = (p: typeof first) => p.data.deck ?? path(lang, `writing/${p.
           {
             site.projects.map((p) => (
               <li>
-                <a href={p.repo} class="tile-card flex items-center justify-between gap-4 px-5 py-4" rel="noopener" target="_blank">
+                <a href={p.repo || path(lang, 'projects')} class="tile-card flex items-center justify-between gap-4 px-5 py-4" rel={p.repo ? 'noopener' : undefined} target={p.repo ? '_blank' : undefined}>
                   <span class="min-w-0">
                     <span class="block font-semibold text-ink">{p.title[lang]}</span>
                     <span class="block truncate text-[0.8125rem] text-muted">{p.status[lang]}</span>
                   </span>
-                  <span class="shrink-0 text-muted" aria-hidden="true">↗</span>
+                  <span class="shrink-0 text-muted" aria-hidden="true">{p.repo ? '↗' : '›'}</span>
                 </a>
               </li>
             ))
